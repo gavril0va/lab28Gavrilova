@@ -155,3 +155,29 @@ Console.WriteLine();
 PrintSearchResult("Линейный поиск в исходном массиве", linearOriginal);
 PrintSearchResult("Линейный поиск в отсортированном массиве", linearSorted);
 PrintSearchResult("Двоичный поиск в отсортированном массиве", binarySorted);
+
+
+//ВАРИАНТ 1
+void BubbleSortDescending(int[] numbers)
+{
+    for (int pass = 0; pass < numbers.Length - 1; pass++)
+    {
+        bool swapped = false;
+
+        for (int i = 0; i < numbers.Length - 1 - pass; i++)
+        {
+            if (numbers[i] < numbers[i + 1])
+            {
+                int temp = numbers[i];
+                numbers[i] = numbers[i + 1];
+                numbers[i + 1] = temp;
+                swapped = true;
+            }
+        }
+
+        if (!swapped)
+        {
+            break;
+        }
+    }
+}
